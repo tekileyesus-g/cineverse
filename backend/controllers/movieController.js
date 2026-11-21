@@ -1,6 +1,9 @@
 import mongoose from "mongoose";
 import Movie from "../models/Movie.js";
 import Genre from "../models/Genre.js";
+import Rating from "../models/Rating.js";
+import Review from "../models/Review.js";
+import UserMovie from "../models/UserMovie.js";
 
 // CREATE MOVIE
 export const createMovie = async (req, res) => {
@@ -199,26 +202,35 @@ export const deleteMovie = async (req, res) => {
 
     if (!mongoose.isValidObjectId(id)) {
       return res.status(400).json({
-        message: "Invalid movie ID",
+        message: "Invalid movie ID.",
       });
     }
 
-    const movie = await Movie.findByIdAndDelete(id);
+    const movie = await Movie.findById(id);
 
     if (!movie) {
       return res.status(404).json({
-        message: "Movie not found",
+        message: "Movie not found.",
       });
     }
 
+    // Remove all dependent movie records
+    await Promise.all([
+      Rating.deleteMany({ movie: id }),
+      Review.deleteMany({ movie: id }),
+      UserMovie.deleteMany({ movie: id }),
+    ]);
+
+    await movie.deleteOne();
+
     return res.status(200).json({
-      message: "Movie deleted successfully",
-      movie,
+      message: "Movie and associated records deleted successfully.",
     });
   } catch (error) {
+    console.error("Delete movie error:", error);
+
     return res.status(500).json({
-      message: "Failed to delete movie",
-      error: error.message,
+      message: "Server error while deleting movie.",
     });
   }
 };
