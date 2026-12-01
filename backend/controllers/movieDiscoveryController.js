@@ -45,6 +45,7 @@ export const discoverMovies = async (req, res) => {
         });
       }
 
+      // important concept to know
       const regex = new RegExp(escapeRegex(search.trim()), "i");
 
       filter.$or = [
@@ -90,6 +91,7 @@ export const discoverMovies = async (req, res) => {
 
       filter.releaseYear = parsedYear;
     } else {
+
       // Filter by year range
       const yearFilter = {};
 
