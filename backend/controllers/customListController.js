@@ -289,3 +289,47 @@ export const addMovieToCustomList = async (req, res) => {
     });
   }
 };
+
+// REMOVE MOVIE FROM CUSTOM LIST
+export const removeMovieFromCustomList = async (req, res) => {
+  try {
+    const { id, movieId } = req.params;
+
+    if (!mongoose.isValidObjectId(id) || !mongoose.isValidObjectId(movieId)) {
+      return res.status(400).json({
+        message: "Invalid list ID or movie ID.",
+      });
+    }
+
+    const list = await CustomList.findOneAndUpdate(
+      {
+        _id: id,
+        user: req.user._id,
+        movies: movieId,
+      },
+      {
+        $pull: { movies: movieId },
+      },
+      {
+        new: true,
+      },
+    );
+
+    if (!list) {
+      return res.status(404).json({
+        message: "List not found or movie not in this list.",
+      });
+    }
+
+    return res.status(200).json({
+      message: "Movie removed from list successfully.",
+      list,
+    });
+  } catch (error) {
+    console.error("Remove movie from list error:", error);
+
+    return res.status(500).json({
+      message: "Server error while removing movie.",
+    });
+  }
+};
