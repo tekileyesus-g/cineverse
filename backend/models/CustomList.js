@@ -13,6 +13,12 @@ const customListSchema = new mongoose.Schema(
       trim: true,
       maxlength: 60,
     },
+    description: {
+      type: String,
+      trim: true,
+      maxlength: 300,
+      default: "",
+    },
   },
   { timestamps: true },
 );
