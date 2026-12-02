@@ -9,6 +9,7 @@ import ratingRoutes from "./routes/ratingRoutes.js";
 import reviewRoutes from "./routes/reviewRoutes.js";
 import userMovieRoutes from "./routes/userMovieRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
+import customListRoutes from "./routes/customListRoutes.js";
 
 dotenv.config();
 
@@ -32,6 +33,7 @@ app.use("/api/ratings", ratingRoutes);
 app.use("/api/reviews", reviewRoutes);
 app.use("/api/user-movies", userMovieRoutes);
 app.use("/api/users", userRoutes);
+app.use("/api/lists", customListRoutes);
 
 // Start server after database connection
 const startServer = async () => {
