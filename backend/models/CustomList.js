@@ -7,6 +7,12 @@ const customListSchema = new mongoose.Schema(
       ref: "User",
       required: true,
     },
+    name: {
+      type: String,
+      required: true,
+      trim: true,
+      maxlength: 60,
+    },
   },
   { timestamps: true },
 );
