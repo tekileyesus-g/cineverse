@@ -29,7 +29,8 @@ const customListSchema = new mongoose.Schema(
       type: Boolean,
       default: false,
     },
-    { timestamps: true }
   },
-
+  { timestamps: true },
 );
+
+customListSchema.index({ user: 1, name: 1 }, { unique: true });
