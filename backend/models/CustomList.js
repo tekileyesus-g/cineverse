@@ -1,6 +1,12 @@
 import mongoose from "mongoose";
 
 const customListSchema = new mongoose.Schema(
-  {},
-  { timestamps: true }
+  {
+    user: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+    },
+  },
+  { timestamps: true },
 );
