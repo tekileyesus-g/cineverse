@@ -108,3 +108,51 @@ export const getCustomListById = async (req, res) => {
     });
   }
 };
+
+// UPDATE CUSTOM LIST
+export const updateCustomList = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { name, description, isPublic } = req.body;
+
+    if (!mongoose.isValidObjectId(id)) {
+      return res.status(400).json({
+        message: "Invalid list ID.",
+      });
+    }
+
+    if (
+      name === undefined &&
+      description === undefined &&
+      isPublic === undefined
+    ) {
+      return res.status(400).json({
+        message: "Provide at least one field to update.",
+      });
+    }
+
+    if (name !== undefined && (typeof name !== "string" || !name.trim())) {
+      return res.status(400).json({
+        message: "List name must be a non-empty string.",
+      });
+    }
+
+    if (description !== undefined && typeof description !== "string") {
+      return res.status(400).json({
+        message: "Description must be a string.",
+      });
+    }
+
+    if (isPublic !== undefined && typeof isPublic !== "boolean") {
+      return res.status(400).json({
+        message: "isPublic must be a boolean.",
+      });
+    }
+  } catch (error) {
+    console.error("Update list error:", error);
+
+    return res.status(500).json({
+      message: "Server error while updating list.",
+    });
+  }
+};
