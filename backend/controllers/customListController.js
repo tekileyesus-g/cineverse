@@ -36,6 +36,11 @@ export const createCustomList = async (req, res) => {
       list,
     });
   } catch (error) {
+    if (error.code === 11000) {
+      return res.status(409).json({
+        message: "You already have a list with this name.",
+      });
+    }
     console.error("Create list error:", error);
 
     return res.status(500).json({
