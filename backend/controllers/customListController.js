@@ -3,11 +3,9 @@ import Movie from "../models/Movie.js";
 import mongoose from "mongoose";
 
 // CREATE CUSTOM LIST
-
-
 export const createCustomList = async (req, res) => {
   try {
-    const { name } = req.body;
+    const { name, description } = req.body;
 
     if (typeof name !== "string" || !name.trim()) {
       return res.status(400).json({
@@ -15,6 +13,11 @@ export const createCustomList = async (req, res) => {
       });
     }
 
+    if (description !== undefined && typeof description !== "string") {
+      return res.status(400).json({
+        message: "Description must be a string.",
+      });
+    }
     return res.status(201).json({
       message: "List name validated successfully.",
     });
@@ -26,6 +29,3 @@ export const createCustomList = async (req, res) => {
     });
   }
 };
-
-
-feat: validate custom list name
