@@ -71,7 +71,6 @@ export const getMyCustomLists = async (req, res) => {
   }
 };
 
-
 // GET ONE CUSTOM LIST
 export const getCustomListById = async (req, res) => {
   try {
@@ -83,10 +82,18 @@ export const getCustomListById = async (req, res) => {
       });
     }
 
-    const list = await CustomList.findById(id)
-      .populate("movies", "title poster releaseYear averageRating");
+    const list = await CustomList.findById(id).populate(
+      "movies",
+      "title poster releaseYear averageRating",
+    );
 
     if (!list) {
+      return res.status(404).json({
+        message: "List not found.",
+      });
+    }
+
+    if (!list.isPublic && list.user.toString() !== req.user._id.toString()) {
       return res.status(404).json({
         message: "List not found.",
       });
