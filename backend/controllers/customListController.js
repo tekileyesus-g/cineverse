@@ -70,3 +70,34 @@ export const getMyCustomLists = async (req, res) => {
     });
   }
 };
+
+
+// GET ONE CUSTOM LIST
+export const getCustomListById = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    if (!mongoose.isValidObjectId(id)) {
+      return res.status(400).json({
+        message: "Invalid list ID.",
+      });
+    }
+
+    const list = await CustomList.findById(id)
+      .populate("movies", "title poster releaseYear averageRating");
+
+    if (!list) {
+      return res.status(404).json({
+        message: "List not found.",
+      });
+    }
+
+    return res.status(200).json({ list });
+  } catch (error) {
+    console.error("Get list error:", error);
+
+    return res.status(500).json({
+      message: "Server error while retrieving list.",
+    });
+  }
+};
