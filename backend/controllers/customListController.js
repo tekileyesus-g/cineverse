@@ -257,18 +257,29 @@ export const addMovieToCustomList = async (req, res) => {
       });
     }
 
-    if (list.movies.some((movie) => movie.toString() === movieId)) {
+    const updatedList = await CustomList.findOneAndUpdate(
+      {
+        _id: id,
+        user: req.user._id,
+        movies: { $ne: movieId },
+      },
+      {
+        $addToSet: { movies: movieId },
+      },
+      {
+        new: true,
+      },
+    );
+
+    if (!updatedList) {
       return res.status(409).json({
         message: "Movie already exists in this list.",
       });
     }
 
-    list.movies.push(movieId);
-    await list.save();
-
     return res.status(200).json({
       message: "Movie added to list successfully.",
-      list,
+      list: updatedList,
     });
   } catch (error) {
     console.error("Add movie to list error:", error);
