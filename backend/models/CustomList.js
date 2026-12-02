@@ -39,3 +39,5 @@ const CustomList = mongoose.model(
   "CustomList",
   customListSchema
 );
+
+export default CustomList;
