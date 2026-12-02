@@ -34,3 +34,8 @@ const customListSchema = new mongoose.Schema(
 );
 
 customListSchema.index({ user: 1, name: 1 }, { unique: true });
+
+const CustomList = mongoose.model(
+  "CustomList",
+  customListSchema
+);
