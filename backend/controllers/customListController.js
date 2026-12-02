@@ -148,7 +148,41 @@ export const updateCustomList = async (req, res) => {
         message: "isPublic must be a boolean.",
       });
     }
+    const updates = {};
+
+    if (name !== undefined) updates.name = name.trim();
+
+    if (description !== undefined) {
+      updates.description = description.trim();
+    }
+
+    if (isPublic !== undefined) {
+      updates.isPublic = isPublic;
+    }
+
+    const list = await CustomList.findOneAndUpdate(
+      { _id: id, user: req.user._id },
+      { $set: updates },
+      { new: true, runValidators: true },
+    );
+
+    if (!list) {
+      return res.status(404).json({
+        message: "List not found.",
+      });
+    }
+
+    return res.status(200).json({
+      message: "List updated successfully.",
+      list,
+    });
   } catch (error) {
+    if (error.code === 11000) {
+      return res.status(409).json({
+        message: "A list with this name already exists.",
+      });
+    }
+
     console.error("Update list error:", error);
 
     return res.status(500).json({
