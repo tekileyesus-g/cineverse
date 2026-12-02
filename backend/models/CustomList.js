@@ -19,6 +19,12 @@ const customListSchema = new mongoose.Schema(
       maxlength: 300,
       default: "",
     },
+    movies: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Movie",
+      },
+    ],
   },
   { timestamps: true },
 );
