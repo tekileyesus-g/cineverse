@@ -48,3 +48,25 @@ export const createCustomList = async (req, res) => {
     });
   }
 };
+
+// GET MY CUSTOM LISTS
+export const getMyCustomLists = async (req, res) => {
+  try {
+    const lists = await CustomList.find({
+      user: req.user._id,
+    })
+      .populate("movies", "title poster releaseYear averageRating")
+      .sort({ createdAt: -1 });
+
+    return res.status(200).json({
+      count: lists.length,
+      lists,
+    });
+  } catch (error) {
+    console.error("Get lists error:", error);
+
+    return res.status(500).json({
+      message: "Server error while retrieving lists.",
+    });
+  }
+};
