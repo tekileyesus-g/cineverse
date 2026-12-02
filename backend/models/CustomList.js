@@ -25,6 +25,10 @@ const customListSchema = new mongoose.Schema(
         ref: "Movie",
       },
     ],
+    isPublic: {
+      type: Boolean,
+      default: false,
+    },
   },
   { timestamps: true },
 );
