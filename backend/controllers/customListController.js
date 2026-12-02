@@ -224,3 +224,57 @@ export const deleteCustomList = async (req, res) => {
     });
   }
 };
+
+// ADD MOVIE TO CUSTOM LIST
+export const addMovieToCustomList = async (req, res) => {
+  try {
+    const { id, movieId } = req.params;
+
+    if (!mongoose.isValidObjectId(id) || !mongoose.isValidObjectId(movieId)) {
+      return res.status(400).json({
+        message: "Invalid list ID or movie ID.",
+      });
+    }
+
+    const list = await CustomList.findOne({
+      _id: id,
+      user: req.user._id,
+    });
+
+    if (!list) {
+      return res.status(404).json({
+        message: "List not found.",
+      });
+    }
+
+    const movieExists = await Movie.exists({
+      _id: movieId,
+    });
+
+    if (!movieExists) {
+      return res.status(404).json({
+        message: "Movie not found.",
+      });
+    }
+
+    if (list.movies.some((movie) => movie.toString() === movieId)) {
+      return res.status(409).json({
+        message: "Movie already exists in this list.",
+      });
+    }
+
+    list.movies.push(movieId);
+    await list.save();
+
+    return res.status(200).json({
+      message: "Movie added to list successfully.",
+      list,
+    });
+  } catch (error) {
+    console.error("Add movie to list error:", error);
+
+    return res.status(500).json({
+      message: "Server error while adding movie.",
+    });
+  }
+};
