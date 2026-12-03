@@ -19,6 +19,19 @@ export const getRecommendations = async (req, res) => {
 
     const genreScores = new Map();
 
+    for (const rating of userRatings) {
+      if (!rating.movie) continue;
+
+      for (const genreId of rating.movie.genres) {
+        const key = genreId.toString();
+
+        genreScores.set(
+          key,
+          (genreScores.get(key) || 0) + Number(rating.value),
+        );
+      }
+    }
+
     return res.status(200).json({
       message: "Recommendation controller initialized.",
     });
