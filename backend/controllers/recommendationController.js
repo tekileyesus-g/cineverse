@@ -41,6 +41,13 @@ export const getRecommendations = async (req, res) => {
 
     let recommendations;
 
+    if (preferredGenres.length > 0) {
+      recommendations = await Movie.find({
+        genres: { $in: preferredGenres },
+        _id: { $nin: excludedIds },
+      });
+    }
+
     return res.status(200).json({
       message: "Recommendation controller initialized.",
     });
