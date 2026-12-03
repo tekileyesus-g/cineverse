@@ -45,6 +45,7 @@ export const getRecommendations = async (req, res) => {
       recommendations = await Movie.find({
         genres: { $in: preferredGenres },
         _id: { $nin: excludedIds },
+        averageRating: { $gte: 6 },
       });
     }
 
