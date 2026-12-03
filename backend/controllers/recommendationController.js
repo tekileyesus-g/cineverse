@@ -13,6 +13,10 @@ export const getRecommendations = async (req, res) => {
       select: "genres",
     });
 
+    const ratedMovieIds = userRatings
+      .map((rating) => rating.movie?._id)
+      .filter(Boolean);
+
     return res.status(200).json({
       message: "Recommendation controller initialized.",
     });
