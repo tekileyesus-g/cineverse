@@ -68,7 +68,9 @@ export const getRecommendations = async (req, res) => {
     }
 
     return res.status(200).json({
-      message: "Recommendation controller initialized.",
+      count: recommendations.length,
+      strategy: preferredGenres.length > 0 ? "content-based" : "popular-movies",
+      recommendations,
     });
   } catch (error) {
     console.error("Recommendation error:", error);
