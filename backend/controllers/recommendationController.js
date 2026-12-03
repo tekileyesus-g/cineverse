@@ -5,6 +5,11 @@ import Movie from "../models/Movie.js";
 export const getRecommendations = async (req, res) => {
   try {
     const limit = Math.min(Math.max(Number(req.query.limit) || 10, 1), 30);
+
+    const userRatings = await Rating.find({
+      user: req.user._id,
+    });
+
     return res.status(200).json({
       message: "Recommendation controller initialized.",
     });
