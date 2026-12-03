@@ -46,7 +46,14 @@ export const getRecommendations = async (req, res) => {
         genres: { $in: preferredGenres },
         _id: { $nin: excludedIds },
         averageRating: { $gte: 6 },
-      });
+      })
+        .populate("genres", "name")
+        .sort({
+          averageRating: -1,
+          ratingCount: -1,
+          releaseYear: -1,
+        })
+        .limit(limit);
     }
 
     return res.status(200).json({
