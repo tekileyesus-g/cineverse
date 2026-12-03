@@ -17,6 +17,8 @@ export const getRecommendations = async (req, res) => {
       .map((rating) => rating.movie?._id)
       .filter(Boolean);
 
+    const genreScores = new Map();
+
     return res.status(200).json({
       message: "Recommendation controller initialized.",
     });
