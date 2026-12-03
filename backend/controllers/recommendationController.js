@@ -8,6 +8,9 @@ export const getRecommendations = async (req, res) => {
 
     const userRatings = await Rating.find({
       user: req.user._id,
+    }).populate({
+      path: "movie",
+      select: "genres",
     });
 
     return res.status(200).json({
