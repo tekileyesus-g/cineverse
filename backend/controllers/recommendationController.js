@@ -54,6 +54,17 @@ export const getRecommendations = async (req, res) => {
           releaseYear: -1,
         })
         .limit(limit);
+    } else {
+      recommendations = await Movie.find({
+        averageRating: { $gte: 6 },
+      })
+        .populate("genres", "name")
+        .sort({
+          ratingCount: -1,
+          averageRating: -1,
+          releaseYear: -1,
+        })
+        .limit(limit);
     }
 
     return res.status(200).json({
