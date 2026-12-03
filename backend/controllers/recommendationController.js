@@ -37,6 +37,10 @@ export const getRecommendations = async (req, res) => {
       .slice(0, 5)
       .map(([genreId]) => genreId);
 
+    const excludedIds = ratedMovieIds;
+
+    let recommendations;
+
     return res.status(200).json({
       message: "Recommendation controller initialized.",
     });
