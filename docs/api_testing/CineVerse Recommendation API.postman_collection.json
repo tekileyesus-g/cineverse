@@ -1,0 +1,243 @@
+{
+  "info": {
+    "_postman_id": "dfa8646f-85d0-471d-a1ca-70975ca9da2f",
+    "name": "CineVerse Recommendation API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "58653259",
+    "_collection_link": "https://go.postman.co/collection/58653259-dfa8646f-85d0-471d-a1ca-70975ca9da2f?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Default recommendations",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", () => {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response contains recommendations\", () => {",
+              "  const data = pm.response.json();",
+              "",
+              "  pm.expect(data).to.have.property(\"count\");",
+              "  pm.expect(data).to.have.property(\"strategy\");",
+              "  pm.expect(data).to.have.property(\"recommendations\");",
+              "",
+              "  pm.expect(data.recommendations).to.be.an(\"array\");",
+              "  pm.expect(data.count).to.equal(data.recommendations.length);",
+              "});",
+              "",
+              "pm.test(\"Valid recommendation strategy\", () => {",
+              "  const data = pm.response.json();",
+              "",
+              "  pm.expect([",
+              "    \"content-based\",",
+              "    \"popular-movies\"",
+              "  ]).to.include(data.strategy);",
+              "});",
+              "",
+              "pm.test(\"Default limit does not exceed 10\", () => {",
+              "  const data = pm.response.json();",
+              "",
+              "  pm.expect(data.count).to.be.at.most(10);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/recommendations",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "recommendations"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get five recommendations",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", () => {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Maximum five recommendations returned\", () => {",
+              "  const data = pm.response.json();",
+              "",
+              "  pm.expect(data.count).to.be.at.most(5);",
+              "  pm.expect(data.recommendations).to.be.an(\"array\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/recommendations?limit=5",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "recommendations"
+          ],
+          "query": [
+            {
+              "key": "limit",
+              "value": "5"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Test maximum limit",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", () => {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Recommendation limit is capped at 30\", () => {",
+              "  const data = pm.response.json();",
+              "",
+              "  pm.expect(data.count).to.be.at.most(30);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/recommendations?limit=100",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "recommendations"
+          ],
+          "query": [
+            {
+              "key": "limit",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "test zero limit",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", () => {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Zero limit uses default limit\", () => {",
+              "  const data = pm.response.json();",
+              "",
+              "  pm.expect(data.count).to.be.at.most(10);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/recommendations?limit=0",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "recommendations"
+          ],
+          "query": [
+            {
+              "key": "limit",
+              "value": "0"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Test unauthorized access",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Unauthorized requests are rejected\", () => {",
+              "  pm.response.to.have.status(401);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/recommendations",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "recommendations"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": ""
+    }
+  ]
+}

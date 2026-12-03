@@ -27,7 +27,7 @@ app.get("/", (req, res) => {
 });
 
 // API routes
-app.use("/api/auth", authRoutes);
+app.use("/api/auth/", authRoutes);
 app.use("/api/movies", movieRoutes);
 app.use("/api/genres", genreRoutes);
 app.use("/api/ratings", ratingRoutes);
