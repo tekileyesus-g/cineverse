@@ -34,6 +34,7 @@ export const getRecommendations = async (req, res) => {
 
     const preferredGenres = [...genreScores.entries()]
       .sort((a, b) => b[1] - a[1])
+      .slice(0, 5)
       .map(([genreId]) => genreId);
 
     return res.status(200).json({
