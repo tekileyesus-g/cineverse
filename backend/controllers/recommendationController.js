@@ -4,6 +4,7 @@ import Movie from "../models/Movie.js";
 // GET /api/recommendations
 export const getRecommendations = async (req, res) => {
   try {
+    const limit = Math.min(Math.max(Number(req.query.limit) || 10, 1), 30);
     return res.status(200).json({
       message: "Recommendation controller initialized.",
     });
