@@ -54,6 +54,23 @@ const movieSchema = new mongoose.Schema(
   },
 );
 
+// Movie discovery indexes
+
+// Filter movies by release year
+movieSchema.index({ releaseYear: -1 });
+
+// Filter movies by genre and release year
+movieSchema.index({ genres: 1, releaseYear: -1 });
+
+// Rank movies by rating and popularity
+movieSchema.index({
+  averageRating: -1,
+  ratingCount: -1,
+});
+
+// Support title-based alphabetical sorting
+movieSchema.index({ title: 1 });
+
 const Movie = mongoose.model("Movie", movieSchema);
 
 export default Movie;
