@@ -26,8 +26,13 @@ const ratingSchema = new mongoose.Schema(
   },
 );
 
-// One rating per user per movie
-ratingSchema.index({ user: 1, movie: 1 }, { unique: true });
+ratingSchema.index(
+  { user: 1, movie: 1 },
+  { unique: true }
+);
+
+ratingSchema.index({ movie: 1 });
+ratingSchema.index({ user: 1 });
 
 const Rating = mongoose.model("Rating", ratingSchema);
 
