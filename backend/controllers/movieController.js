@@ -4,6 +4,7 @@ import Genre from "../models/Genre.js";
 import Rating from "../models/Rating.js";
 import Review from "../models/Review.js";
 import UserMovie from "../models/UserMovie.js";
+import CustomList from "../models/CustomList.js";
 
 // CREATE MOVIE
 export const createMovie = async (req, res) => {
@@ -222,6 +223,11 @@ export const deleteMovie = async (req, res) => {
     ]);
 
     await movie.deleteOne();
+
+    await CustomList.updateMany(
+      { movies: movieId },
+      { $pull: { movies: movieId } },
+    );
 
     return res.status(200).json({
       message: "Movie and associated records deleted successfully.",
