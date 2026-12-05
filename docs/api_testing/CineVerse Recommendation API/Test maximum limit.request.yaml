@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/recommendations?limit=100"
+method: GET
+queryParams:
+  limit: "100"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 200", () => {
+        pm.response.to.have.status(200);
+      });
+
+      pm.test("Recommendation limit is capped at 30", () => {
+        const data = pm.response.json();
+
+        pm.expect(data.count).to.be.at.most(30);
+      });
+    language: text/javascript
+order: 3000

@@ -224,10 +224,7 @@ export const deleteMovie = async (req, res) => {
 
     await movie.deleteOne();
 
-    await CustomList.updateMany(
-      { movies: movieId },
-      { $pull: { movies: movieId } },
-    );
+    await CustomList.updateMany({ movies: id }, { $pull: { movies: id } });
 
     return res.status(200).json({
       message: "Movie and associated records deleted successfully.",

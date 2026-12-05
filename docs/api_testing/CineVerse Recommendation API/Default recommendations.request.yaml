@@ -1,0 +1,37 @@
+$kind: http-request
+url: "{{baseUrl}}/recommendations"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 200", () => {
+        pm.response.to.have.status(200);
+      });
+
+      pm.test("Response contains recommendations", () => {
+        const data = pm.response.json();
+
+        pm.expect(data).to.have.property("count");
+        pm.expect(data).to.have.property("strategy");
+        pm.expect(data).to.have.property("recommendations");
+
+        pm.expect(data.recommendations).to.be.an("array");
+        pm.expect(data.count).to.equal(data.recommendations.length);
+      });
+
+      pm.test("Valid recommendation strategy", () => {
+        const data = pm.response.json();
+
+        pm.expect([
+          "content-based",
+          "popular-movies"
+        ]).to.include(data.strategy);
+      });
+
+      pm.test("Default limit does not exceed 10", () => {
+        const data = pm.response.json();
+
+        pm.expect(data.count).to.be.at.most(10);
+      });
+    language: text/javascript
+order: 1000

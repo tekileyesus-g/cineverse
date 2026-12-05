@@ -14,8 +14,8 @@ const router = express.Router();
 
 // Anyone can view movies
 router.get("/", getMovies);
-router.get("/:id", getMovieById);
 router.get("/discover", discoverMovies);
+router.get("/:id", getMovieById);
 
 // Only admins can manage movies
 router.post("/", protect, adminOnly, createMovie);

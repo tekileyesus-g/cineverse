@@ -1,0 +1,13 @@
+# Use this workspace to collaborate
+workspace:
+  id: 2b02e7de-ebac-49c2-8fa6-d8ab23a4381b
+
+localResources:
+  collections:
+    - ../docs/api_testing/CineVerse Recommendation API
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
+cloudResources:
+  collections:
+    ../docs/api_testing/CineVerse Recommendation API: 58653259-dfa8646f-85d0-471d-a1ca-70975ca9da2f
