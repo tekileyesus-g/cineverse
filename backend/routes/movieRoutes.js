@@ -15,13 +15,12 @@ const router = express.Router();
 // Anyone can view movies
 router.get("/", getMovies);
 router.get("/:id", getMovieById);
+router.get("/discover", discoverMovies);
 
 // Only admins can manage movies
 router.post("/", protect, adminOnly, createMovie);
 router.put("/:id", protect, adminOnly, updateMovie);
 router.delete("/:id", protect, adminOnly, deleteMovie);
 
-// Descovery movie
-router.get("/", discoverMovies);
 
 export default router;
